@@ -1,8 +1,8 @@
 import { CodeChallengeMethod, OAuth2Client } from "google-auth-library";
 import { z } from "zod";
-import type { Env } from "./env";
-import type { Identity } from "./models";
-import { AppError, identity } from "./models";
+import type { Env } from "./env.js";
+import type { Identity } from "./models.js";
+import { AppError, identity } from "./models.js";
 export interface GoogleLogin {
   authorize(
     state: string,

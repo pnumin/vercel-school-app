@@ -1,4 +1,7 @@
 import ky from "ky";
+import { readApiResponse } from "./response";
+
+export { ApiError } from "./response";
 export const $ = (id) => document.getElementById(id);
 export const model = {
   data: null,
@@ -12,12 +15,6 @@ export function notice(message, error = false) {
   $("notice").hidden = !message;
   $("notice").className = error ? "error" : "";
   $("notice").textContent = message;
-}
-export class ApiError extends Error {
-  constructor(message, status) {
-    super(message);
-    this.status = status;
-  }
 }
 export function signedOut() {
   model.data = null;
@@ -37,10 +34,7 @@ export async function api(action, input = {}) {
       ? await ky.get("/api/state", options)
       : await ky.post("/api/action", { ...options, json: { action, input } });
   if (response.status === 401) signedOut();
-  const result = await response.json();
-  if (!result.ok)
-    throw new ApiError(result.error || "요청을 처리하지 못했습니다.", response.status);
-  return result.data;
+  return readApiResponse(response);
 }
 export async function run(button, work) {
   if (button) button.disabled = true;

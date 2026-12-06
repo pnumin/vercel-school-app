@@ -1,7 +1,7 @@
-import { MailFailure } from "./mailer";
-import type { Coordinator, EmailJob, Identity, Mailer, Settings, Store } from "./models";
-import { AppError, change, UncertainWriteError } from "./models";
-import { requireAdmin } from "./policy";
+import { MailFailure } from "./mailer.js";
+import type { Coordinator, EmailJob, Identity, Mailer, Settings, Store } from "./models.js";
+import { AppError, change, UncertainWriteError } from "./models.js";
+import { requireAdmin } from "./policy.js";
 export type ServiceDeps = {
   readonly store: Store;
   readonly coordinator: Coordinator;

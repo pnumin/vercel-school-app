@@ -1,7 +1,7 @@
 import { createTransport } from "nodemailer";
 import { z } from "zod";
-import type { Env } from "./env";
-import type { ApprovalMail, Mailer } from "./models";
+import type { Env } from "./env.js";
+import type { ApprovalMail, Mailer } from "./models.js";
 export class MailFailure extends Error {
   constructor(readonly certainty: "rejected" | "unknown") {
     super("메일 발송 결과를 확인하세요.");

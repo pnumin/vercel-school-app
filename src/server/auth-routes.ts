@@ -2,11 +2,11 @@ import { randomBytes, timingSafeEqual } from "node:crypto";
 import type { Hono } from "hono";
 import { deleteCookie, getCookie, getSignedCookie, setCookie, setSignedCookie } from "hono/cookie";
 import { z } from "zod";
-import type { GoogleLogin } from "./google-login";
-import type { Coordinator } from "./models";
-import { AppError } from "./models";
-import type { SchoolService } from "./service";
-import { Sessions } from "./session";
+import type { GoogleLogin } from "./google-login.js";
+import type { Coordinator } from "./models.js";
+import { AppError } from "./models.js";
+import type { SchoolService } from "./service.js";
+import { Sessions } from "./session.js";
 export type Security = {
   readonly url: string;
   readonly secret: string;

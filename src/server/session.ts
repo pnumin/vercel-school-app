@@ -1,8 +1,8 @@
 import { randomBytes } from "node:crypto";
 import { z } from "zod";
-import { sessionKey } from "./coordinator";
-import type { Coordinator, Identity } from "./models";
-import { AppError, identity } from "./models";
+import { sessionKey } from "./coordinator.js";
+import type { Coordinator, Identity } from "./models.js";
+import { AppError, identity } from "./models.js";
 
 const session = z.object({ user: identity, expires: z.number() });
 export class Sessions {

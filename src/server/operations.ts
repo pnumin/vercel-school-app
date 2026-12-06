@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
 import type { z } from "zod";
-import type { applyInput, lectureInput, reviewInput } from "./inputs";
-import type { Change, Data, Identity } from "./models";
-import { AppError, applicationRow, change, lectureRow } from "./models";
-import { requireAdmin } from "./policy";
+import type { applyInput, lectureInput, reviewInput } from "./inputs.js";
+import type { Change, Data, Identity } from "./models.js";
+import { AppError, applicationRow, change, lectureRow } from "./models.js";
+import { requireAdmin } from "./policy.js";
 export function makeApplication(data: Data, user: Identity, input: z.infer<typeof applyInput>) {
   const replay = data.Applications.find(
     (a) => a.google_sub === user.sub && a.request_id === input.request_id,

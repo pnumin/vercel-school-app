@@ -3,11 +3,11 @@ import { bodyLimit } from "hono/body-limit";
 import { getCookie } from "hono/cookie";
 import { secureHeaders } from "hono/secure-headers";
 import { ZodError } from "zod";
-import type { AppDeps } from "./auth-routes";
-import { authRoutes, equalSecret } from "./auth-routes";
-import { actionInput } from "./inputs";
-import { AppError, assertNever } from "./models";
-import { Sessions } from "./session";
+import type { AppDeps } from "./auth-routes.js";
+import { authRoutes, equalSecret } from "./auth-routes.js";
+import { actionInput } from "./inputs.js";
+import { AppError, assertNever } from "./models.js";
+import { Sessions } from "./session.js";
 export function createApp(deps: AppDeps): Hono {
   const app = new Hono();
   const sessions = new Sessions(deps.coordinator);

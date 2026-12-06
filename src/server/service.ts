@@ -1,11 +1,11 @@
 import type { z } from "zod";
-import type { applyInput, lectureInput, retryInput, reviewInput } from "./inputs";
-import type { ServiceDeps } from "./mail-queue";
-import { MailQueue } from "./mail-queue";
-import type { Identity } from "./models";
-import { AppError, change } from "./models";
-import { makeApplication, makeLecture, makeReview } from "./operations";
-import { isAdmin, requireAdmin } from "./policy";
+import type { applyInput, lectureInput, retryInput, reviewInput } from "./inputs.js";
+import type { ServiceDeps } from "./mail-queue.js";
+import { MailQueue } from "./mail-queue.js";
+import type { Identity } from "./models.js";
+import { AppError, change } from "./models.js";
+import { makeApplication, makeLecture, makeReview } from "./operations.js";
+import { isAdmin, requireAdmin } from "./policy.js";
 export class SchoolService {
   readonly mail: MailQueue;
   constructor(private readonly deps: ServiceDeps) {

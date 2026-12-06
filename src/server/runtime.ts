@@ -1,10 +1,10 @@
-import { createApp } from "./app";
-import { RedisCoordinator } from "./coordinator";
-import { readEnv } from "./env";
-import { GoogleOAuth } from "./google-login";
-import { GmailMailer } from "./mailer";
-import { SchoolService } from "./service";
-import { GoogleSheets } from "./sheets";
+import { createApp } from "./app.js";
+import { RedisCoordinator } from "./coordinator.js";
+import { readEnv } from "./env.js";
+import { GoogleOAuth } from "./google-login.js";
+import { GmailMailer } from "./mailer.js";
+import { SchoolService } from "./service.js";
+import { GoogleSheets } from "./sheets.js";
 export function productionApp() {
   const env = readEnv();
   const coordinator = new RedisCoordinator(env);

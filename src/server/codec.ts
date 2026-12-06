@@ -1,5 +1,5 @@
 import type { z } from "zod";
-import type { Cell, Data, Table } from "./models";
+import type { Cell, Data, Table } from "./models.js";
 import {
   AppError,
   adminRow,
@@ -9,7 +9,7 @@ import {
   emailRow,
   lectureRow,
   userRow,
-} from "./models";
+} from "./models.js";
 export type Grid = readonly (readonly Cell[])[];
 export type Tables = Readonly<Record<Table, Grid>>;
 function decode<T extends z.ZodType>(table: Table, schema: T, grid: Grid): z.output<T>[] {

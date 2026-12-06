@@ -1,5 +1,5 @@
-import type { Data, Identity } from "./models";
-import { AppError } from "./models";
+import type { Data, Identity } from "./models.js";
+import { AppError } from "./models.js";
 export function isAdmin(data: Data, user: Identity): boolean {
   const matches = data.Admins.filter((a) => a.email === user.email);
   return matches.length === 1 && matches[0]?.is_active === true;

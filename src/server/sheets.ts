@@ -1,10 +1,10 @@
 import { JWT } from "google-auth-library";
 import ky, { HTTPError } from "ky";
 import { z } from "zod";
-import { decodeTables } from "./codec";
-import type { Env } from "./env";
-import type { Cell, Change, Data, Store } from "./models";
-import { AppError, columns, UncertainWriteError } from "./models";
+import { decodeTables } from "./codec.js";
+import type { Env } from "./env.js";
+import type { Cell, Change, Data, Store } from "./models.js";
+import { AppError, columns, UncertainWriteError } from "./models.js";
 
 const properties = z.object({
   sheets: z.array(z.object({ properties: z.object({ sheetId: z.number(), title: z.string() }) })),
