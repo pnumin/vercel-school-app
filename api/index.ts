@@ -1,6 +1,7 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { getRequestListener } from "@hono/node-server";
 import { ZodError } from "zod";
+import { BodyReadError, prepareRequestBody } from "../src/server/node-request.js";
 import { productionApp } from "../src/server/runtime.js";
 
 let listener: ReturnType<typeof getRequestListener> | undefined;
@@ -10,8 +11,17 @@ export default async function handler(
 ): Promise<void> {
   try {
     listener ??= getRequestListener(productionApp().fetch);
+    await prepareRequestBody(request);
     await listener(request, response);
   } catch (error) {
+    if (error instanceof BodyReadError) {
+      response.statusCode = error.status;
+      response.setHeader("Content-Type", "application/json; charset=utf-8");
+      response.setHeader("Cache-Control", "no-store");
+      response.setHeader("Connection", "close");
+      response.end(JSON.stringify({ ok: false, error: error.message, code: "REQUEST_BODY" }));
+      return;
+    }
     const fields =
       error instanceof ZodError
         ? [...new Set(error.issues.map((issue) => String(issue.path[0] ?? "configuration")))]

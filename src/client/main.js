@@ -22,7 +22,7 @@ $("login").onclick = () => {
 };
 $("logout").onclick = () =>
   run($("logout"), async () => {
-    await ky.post("/api/auth/logout", { timeout: 10000, retry: 0 });
+    await ky.post("/api/auth/logout", { json: {}, timeout: 10000, retry: 0 });
     signedOut();
     notice("로그아웃했습니다.");
   });
