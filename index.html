@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>학교 특강 신청</title><link rel="stylesheet" href="/src/client/styles.css"></head>
+<body><header class="masthead"><div class="wrap header-row"><a class="brand" href="/">학교 특강 신청<span>신청부터 승인 확인까지</span></a><div id="account" hidden><span id="accountEmail"></span><button id="logout" class="quiet" type="button">로그아웃</button></div></div></header>
+<main class="wrap">
+<div id="notice" role="status" aria-live="polite" tabindex="-1" hidden></div>
+<section id="loginPanel" class="login-panel panel">
+  <p class="eyebrow">배우고 싶은 특강을 만나세요</p><h1>나의 다음 배움,<br>여기서 신청하세요.</h1>
+  <p>구글 계정으로 신청하고, 승인 결과를 내 신청 내역과 메일로 확인하세요.</p>
+  <button id="login" type="button">Google 계정으로 로그인</button>
+  <p class="muted small">학생과 교사 모두 같은 버튼을 사용합니다. 관리자는 시트에 등록된 계정으로 구분합니다.</p>
+</section>
+<section id="app" hidden><div class="page-heading"><div><p class="eyebrow">학교 특강</p><h1 id="pageTitle">모집 중인 특강</h1></div><button id="refresh" class="quiet" type="button">새로고침</button></div>
+<nav class="tabs" aria-label="주요 메뉴"><button type="button" data-tab="lectures">특강 둘러보기</button><button type="button" data-tab="mine">내 신청 내역</button><button type="button" data-tab="admin" class="admin-only" hidden>신청 관리</button><button type="button" data-tab="manage" class="admin-only" hidden>특강 관리</button></nav>
+<div id="content"></div><footer id="contact"></footer></section>
+</main>
+<dialog id="applyDialog"><form id="applyForm"><div class="dialog-head"><h2>특강 신청</h2><button type="button" class="quiet" data-close="applyDialog">닫기</button></div><p id="applyTitle"></p><p class="muted">승인 안내 수신: <strong id="applyEmail"></strong></p>
+<div class="form-grid"><label>학년<input name="grade" type="number" min="1" max="3" required></label><label>반<input name="class_no" type="number" min="1" max="30" required></label><label>번호<input name="student_no" type="number" min="1" max="60" required></label></div>
+<label>이름<input name="student_name" maxlength="40" required autocomplete="name"></label><p id="privacy" class="privacy"></p><label class="check"><input name="consent" type="checkbox" required>위 수집 안내와 승인 메일 발송을 확인했습니다.</label><p id="applyError" class="error" role="alert"></p><button type="submit">신청하고 승인 기다리기</button></form></dialog>
+<dialog id="lectureDialog"><form id="lectureForm"><div class="dialog-head"><h2>특강 등록·수정</h2><button type="button" class="quiet" data-close="lectureDialog">닫기</button></div>
+<input type="hidden" name="lecture_id"><label>특강명<input name="title" maxlength="100" required></label><label>설명<textarea name="description" maxlength="2000" required rows="3"></textarea></label><label>장소<input name="location" maxlength="100" required></label>
+<p class="muted small">모든 시간은 한국 시간(KST) 기준입니다.</p><div class="form-grid two"><label>특강 시작<input name="start_at" type="datetime-local" required></label><label>특강 종료<input name="end_at" type="datetime-local" required></label><label>신청 시작<input name="apply_start_at" type="datetime-local" required></label><label>신청 종료<input name="apply_end_at" type="datetime-local" required></label></div>
+<div class="form-grid two"><label>정원<input name="capacity" type="number" min="1" max="1000" required></label><label>모집 상태<select name="recruitment_status"><option value="OPEN">모집 열기</option><option value="CLOSED">모집 마감</option></select></label></div><p id="lectureError" class="error" role="alert"></p><button type="submit">저장</button></form></dialog>
+
+<script type="module" src="/src/client/main.js"></script></body></html>

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.vercel/
+.env*
+!.env.example
+coverage/
+.qa-run/
+my-project-vercel-873c2f4c3e29.json

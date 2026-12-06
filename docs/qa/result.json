@@ -1,0 +1,14 @@
+{
+  "result": "PASS",
+  "widths": [
+    375,
+    768,
+    1280
+  ],
+  "login": "same-tab OAuth callback with local fake identity provider; real signed cookies and sessions",
+  "flow": "login -> apply -> approve -> mail -> result -> edit -> logout",
+  "pageErrors": [],
+  "liveGoogle": false,
+  "liveSheets": false,
+  "liveGmail": false
+}

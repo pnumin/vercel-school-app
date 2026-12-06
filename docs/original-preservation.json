@@ -1,0 +1,74 @@
+{
+  "checkedAt": "2026-12-07",
+  "result": "PASS",
+  "files": [
+    {
+      "file": "PRD.md",
+      "unchanged": true
+    },
+    {
+      "file": "DESIGN.md",
+      "unchanged": true
+    },
+    {
+      "file": "설정부터_배포까지.md",
+      "unchanged": true
+    },
+    {
+      "file": "apps-script/AdminView.html",
+      "unchanged": true
+    },
+    {
+      "file": "apps-script/Applications.gs",
+      "unchanged": true
+    },
+    {
+      "file": "apps-script/appsscript.json",
+      "unchanged": true
+    },
+    {
+      "file": "apps-script/Auth.gs",
+      "unchanged": true
+    },
+    {
+      "file": "apps-script/AuthResult.html",
+      "unchanged": true
+    },
+    {
+      "file": "apps-script/Client.html",
+      "unchanged": true
+    },
+    {
+      "file": "apps-script/Code.gs",
+      "unchanged": true
+    },
+    {
+      "file": "apps-script/Index.html",
+      "unchanged": true
+    },
+    {
+      "file": "apps-script/Lectures.gs",
+      "unchanged": true
+    },
+    {
+      "file": "apps-script/Mail.gs",
+      "unchanged": true
+    },
+    {
+      "file": "apps-script/Setup.gs",
+      "unchanged": true
+    },
+    {
+      "file": "apps-script/Store.gs",
+      "unchanged": true
+    },
+    {
+      "file": "apps-script/Styles.html",
+      "unchanged": true
+    },
+    {
+      "file": "apps-script/Views.html",
+      "unchanged": true
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "school-lecture-vercel",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "bun --env-file=.env.local run scripts/dev.ts",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "check": "biome check .",
+    "test": "vitest run",
+    "sheets:init": "bun --env-file=.env.local scripts/setup.ts",
+    "lock:status": "bun --env-file=.env.local scripts/lock.ts status",
+    "lock:release": "bun --env-file=.env.local scripts/lock.ts release",
+    "test:e2e": "bun build scripts/browser-qa.ts --target=node --outfile=.qa-run/browser-qa.mjs --packages=external && node .qa-run/browser-qa.mjs",
+    "diagnose:login": "bun --env-file=.env.local scripts/diagnose-login.ts"
+  },
+  "dependencies": {
+    "hono": "4.13.23",
+    "@hono/node-server": "2.1.11",
+    "google-auth-library": "11.3.4",
+    "@upstash/redis": "1.41.1",
+    "nodemailer": "10.6.3",
+    "zod": "^4.3.6",
+    "ky": "^1.14.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "8.4.1",
+    "vitest": "5.1.2",
+    "@biomejs/biome": "^2.4.4",
+    "@types/node": "^22.19.0",
+    "@types/nodemailer": "^7.0.11",
+    "playwright": "^1.58.0",
+    "bun-types": "^1.3.0"
+  }
+}
